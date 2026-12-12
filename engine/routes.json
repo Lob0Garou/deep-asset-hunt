@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.1.4",
+  "protocol_version": "v1.1.4",
+  "rubric_version": "v1.1.0",
+  "policy": {
+    "no_silent_fallback": true,
+    "require_local_sanitization_before_egress": true,
+    "require_adapter_payload_parity": true,
+    "default_min_floor": "P2",
+    "max_clean_rounds": 0,
+    "max_conditional_rounds": 0,
+    "stage_order": "slot_b_first",
+    "allow_same_root_cause_after_archive": false,
+    "max_technical_retries": 1
+  },
+  "cordis_patch_path": "C:/Users/Yuri/.dsh/profiles/web/cordis.patch.yml",
+  "credentials_path": "C:/Users/Yuri/.dsh/.credentials.yaml",
+  "slots": {
+    "reviewer_a": {
+      "enabled": true,
+      "kind": "openai-chat",
+      "provider": "magpie-codex-aeon",
+      "destination_tier": "magpie_remote",
+      "endpoint": "http://127.0.0.1:14326/v1/chat/completions",
+      "model": "gpt-6.2-astra",
+      "reasoning_effort": "low",
+      "stream": false,
+      "timeout_ms": 280000
+    },
+    "reviewer_b": {
+      "enabled": true,
+      "kind": "openai-chat",
+      "provider": "colab-g4-glm53",
+      "destination_tier": "colab_remote",
+      "endpoint": "http://127.0.0.1:18102/v1/chat/completions",
+      "model": "glm-5.3-flash-uncensored-3.05bpw",
+      "stream": true,
+      "max_tokens": 16384,
+      "timeout_ms": 300000
+    }
+  },
+  "v2_optional_roles": {
+    "qwen_linter": {
+      "enabled": false,
+      "provider": "colab-l4-qwen4",
+      "destination_tier": "colab_remote",
+      "endpoint": "http://127.0.0.1:18104/v1/chat/completions",
+      "model": "qwen4-35b-a3b-gsq-rco-uncensored",
+      "read_only": true
+    },
+    "pro_consolidator": {
+      "enabled": false,
+      "provider": "opendesign",
+      "destination_tier": "opendesign_remote",
+      "endpoint": "https://amr-link.open-design.ai/v1/chat/completions",
+      "model": "deepseek-v4-pro",
+      "never_tiebreak": true
+    }
+  }
+}

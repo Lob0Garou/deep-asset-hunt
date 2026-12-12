@@ -1,0 +1,35 @@
+# engagement state — never commit
+# data/ holds live wire captures against real third-party assets, pre-disclosure
+# proofs, program scope dumps and the case database.
+data/
+engine/data/
+**/state.sqlite
+**/state.sqlite-shm
+**/state.sqlite-wal
+**/cases/
+**/reviews/
+**/inbox/
+
+# generated reports
+REPORT-READY.md
+**/board-snapshot.json
+**/live-status.json
+**/telemetry-events.jsonl
+
+# credentials and local config
+.env
+.env.*
+.credentials.yaml
+*.pem
+*.key
+*.pfx
+
+# node
+node_modules/
+npm-debug.log*
+
+# os / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
