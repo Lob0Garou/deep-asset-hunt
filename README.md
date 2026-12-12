@@ -132,13 +132,15 @@ incidental.
 `data/` is excluded on purpose. It holds live wire captures against real third-party program
 assets, a pre-disclosure proof-of-concept, program scope dumps, and the SQLite state of an
 engagement. Publishing it would disclose a third party's unpatched behaviour and is the exact
-category of material the collector/engine separation exists to keep contained. The `.gitignore`
-blocks it, along with reviews, sealed packets and inbox dumps.
+category of material the collector/engine separation exists to keep contained. Git ignores
+these paths by default. The [local publication check](docs/publication.md) also rejects
+forced additions of ignored files when installed.
 
 Bring your own `data/`. The engine creates it.
 
 ## Status
 
-Written, implemented, and locally tested (9/9). It has not been reviewed by anyone but its
-author, has never produced an `ADVANCE`, and depends on two local gateways that are not part of
-this repo. Treat the invariants as the deliverable and the finding pipeline as unproven.
+The recorded 9/9 includes one calibration test that does no work without a corpus.
+Without a corpus, at most eight tests exercise assertions. The project has not been
+reviewed by anyone but its author, has never produced an `ADVANCE`, and depends on two
+local gateways that are not part of this repo. Treat the invariants as the deliverable and the finding pipeline as unproven.
