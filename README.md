@@ -1,5 +1,8 @@
 # deep-asset-hunt
 
+[![tests](https://github.com/Lob0Garou/deep-asset-hunt/actions/workflows/tests.yml/badge.svg)](https://github.com/Lob0Garou/deep-asset-hunt/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 A one-asset, persistent security-assessment loop that refuses to let a model call its own work a
 finding. The collector writes evidence into an inbox; a CLI seals that evidence into an immutable
 packet; two reviewers see the identical bytes **without** the claim's severity, verdict, or
@@ -65,6 +68,8 @@ unredacted secret surviving sanitization. Each of those is a `lint_errors` code,
 | `engine/calibrate.mjs` | Replay of historical cases as a sealed, blind corpus. |
 | `engine/routes.json` | Slots, policy, endpoints, versions. |
 | `engine/deep-hunt.test.mjs` | 9 tests over the invariants above. |
+| `tools/check-staged.mjs` | Local publication check over the staged Git index. |
+| `tools/check-staged.test.mjs` | 4 tests over the publication guard. |
 
 Node 20+ (needs `node:sqlite`, so realistically 22+). Built-ins only: no `package.json`, no
 install step, no network in the test suite.
@@ -73,17 +78,17 @@ install step, no network in the test suite.
 
 ```powershell
 $env:NODE_OPTIONS='--test-isolation=none'
-node --test engine/deep-hunt.test.mjs
+node --test engine/deep-hunt.test.mjs tools/check-staged.test.mjs
 ```
 
 ```
-ℹ tests 9   ℹ pass 9   ℹ fail 0
+ℹ tests 13   ℹ pass 13   ℹ fail 0
 ```
 
 Note: the calibration test early-returns when no historical corpus is present. This repository
 ships without one, so that test passes by vacuous truth rather than by exercising 10 cases. It
 takes ~0.4 ms here versus ~340 ms against a populated corpus. Point it at your own data to make
-it real.
+it real. The publication-guard tests build temporary Git repositories and need no captured data.
 
 Initialize an asset and run a case:
 
@@ -140,7 +145,14 @@ Bring your own `data/`. The engine creates it.
 
 ## Status
 
-The recorded 9/9 includes one calibration test that does no work without a corpus.
-Without a corpus, at most eight tests exercise assertions. The project has not been
-reviewed by anyone but its author, has never produced an `ADVANCE`, and depends on two
-local gateways that are not part of this repo. Treat the invariants as the deliverable and the finding pipeline as unproven.
+The recorded engine suite is 9/9 and includes one calibration test that does no work without a
+corpus. Without a corpus, at most eight engine tests exercise assertions; the publication guard
+adds 4/4. Combined: 13/13. The project has not been reviewed by anyone but its author, has never
+produced an `ADVANCE`, and depends on two local gateways that are not part of this repo. Treat the
+invariants as the deliverable and the finding pipeline as unproven.
+
+---
+
+## License
+
+MIT © 2026 Yuri Queiroz. See [LICENSE](LICENSE).

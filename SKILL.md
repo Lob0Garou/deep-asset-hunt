@@ -13,7 +13,7 @@ description: >
 
 # DEEP ASSET HUNT (v1.1.4) — Persistent P1/P2 Assessment Loop
 
-Work from `C:\Users\Yuri\Desktop\Yuri\deepseek-harness`.
+Work from the DSH workspace root that contains the engagement.
 
 ## Stop Condition & Mission
 - **Target bar:** `P1` (Critical) or `P2` (High) confirmed by blind dual-model consensus (`ADVANCE` with `--min-floor P2`) and packaged as report-ready (`REPORT-READY.md`) for human review.

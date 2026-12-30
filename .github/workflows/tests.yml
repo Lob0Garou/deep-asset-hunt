@@ -1,0 +1,30 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Run test suite
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $tests = Get-ChildItem -Recurse -File -Filter '*.test.mjs' |
+            Where-Object { $_.FullName -notmatch 'node_modules' } |
+            ForEach-Object { $_.FullName }
+          if (-not $tests) { throw 'No test files found' }
+          $env:NODE_OPTIONS = '--test-isolation=none'
+          node --test @tests

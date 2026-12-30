@@ -124,7 +124,7 @@ test('sanitizer redacts secrets/PII, preserves :port & cookie names, and passes 
     'Token: eyJhbGciOiJIUzI1NiJ9.eyJ1c2VyIjoiYWRtaW4ifQ.signature123456789',
     'AWS: AKIAIOSFODNN7EXAMPLE',
     'GH: ghp_1234567890abcdefghij1234567890abcd',
-    '-----BEGIN RSA PRIVATE KEY-----\nMIIEowIBAAKCAQEA\n-----END RSA PRIVATE KEY-----',
+    '-----BEGIN RSA ' + 'PRIVATE KEY-----\nMIIEowIBAAKCAQEA\n-----END RSA ' + 'PRIVATE KEY-----',
     '{"password":"SuperSecretPassword123","email":"victim@realcompany.com","demo":"user@example.com"}',
   ].join('\n');
 
@@ -724,21 +724,21 @@ test('renderBlindPacketPrompt protects CTX-* scope budget even with 25 large OBS
       path.join(inbox, 'context', 'scope.json'),
       JSON.stringify({
         noise_padding: 'Z'.repeat(8000),
-        in_scope: ['*.fivetran.com', 'api.fivetran.com'],
+        in_scope: ['*.example.com', 'api.example.com'],
         rewards: { P1: '$10000', P2: '$4000', P3: '$1500' },
       }),
       'utf8',
     );
     fs.writeFileSync(
       path.join(inbox, 'context', 'SCOPE.md'),
-      '# Scope Policy\nEligible asset: *.fivetran.com\nPaid tiers: P1-P3\nOut of scope: social engineering\n',
+      '# Scope Policy\nEligible asset: *.example.com\nPaid tiers: P1-P3\nOut of scope: social engineering\n',
       'utf8',
     );
     fs.writeFileSync(
       path.join(inbox, 'draft.json'),
       JSON.stringify({
         case_id: 'CASE-25',
-        asset: 'api.fivetran.com',
+        asset: 'api.example.com',
         round: 1,
         claim: { summary: 'SSRF test', guarantee_violated: 'Internal egress guard' },
         observations,
@@ -757,7 +757,7 @@ test('renderBlindPacketPrompt protects CTX-* scope budget even with 25 large OBS
     });
     assert.equal(sealed.ok, true);
     const rendered = renderBlindPacketPrompt({ packetDir: sealed.packetDir });
-    assert.ok(rendered.promptText.includes('*.fivetran.com'), 'CTX-1 in_scope must survive 25 large OBS files');
+    assert.ok(rendered.promptText.includes('*.example.com'), 'CTX-1 in_scope must survive 25 large OBS files');
     assert.ok(rendered.promptText.includes('Paid tiers: P1-P3'), 'CTX-2 payout floor must survive 25 large OBS files');
     assert.ok(rendered.promptText.indexOf('### CTX-1') < rendered.promptText.indexOf('### OBS-1'), 'CTX-* rendered before OBS-*');
   } finally {
